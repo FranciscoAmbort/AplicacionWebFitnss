@@ -1,0 +1,90 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/png" href="/static/img/LOGORILAS.png">
+
+    <title>Gorilas - 
+        {{if eq .TemplateName "home"}}Home
+        {{else if eq .TemplateName "profile"}}Perfil
+        {{else if eq .TemplateName "train"}}Entrenar
+        {{else if eq .TemplateName "exercises"}}Ejercicios
+        {{else if eq .TemplateName "history"}}Historial
+        {{else if eq .TemplateName "login"}}Login
+        {{else if eq .TemplateName "register"}}Registro
+        {{else}}App
+        {{end}}
+    </title>
+    
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Faustina:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css"> </head>
+</head>
+<body>
+    <main class="container-fluid my-4">
+        {{if .TemplateName}}
+            {{if eq .TemplateName "login"}}
+                {{template "login-content" .}}
+            {{else if eq .TemplateName "register"}}
+                {{template "register-content" .}}
+            {{else if eq .TemplateName "home"}}
+                {{template "home-content" .}}
+            {{else if eq .TemplateName "profile"}} 
+                {{/* El contenido se carga por JS, pero necesitamos la plantilla vacía */}}
+            {{else if eq .TemplateName "exercises"}}
+                {{/* El contenido se carga por JS, pero necesitamos la plantilla vacía */}}
+            {{else if eq .TemplateName "train"}}
+                {{template "train-content" .}}
+            {{else if eq .TemplateName "history"}}
+                {{template "history-content" .}}
+            {{else}}
+                {{block "content" .}}{{end}}
+            {{end}}
+        {{else}}
+            {{block "content" .}}{{end}}
+        {{end}}
+    </main>
+        
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    {{/* --- Carga de Scripts --- */}}
+    {{if .TemplateName}}
+        {{if eq .TemplateName "login"}}
+            <script src="/static/js/login.js"></script>
+        {{else if eq .TemplateName "register"}}
+            <script src="/static/js/register.js"></script>
+        {{else if eq .TemplateName "profile"}}
+            <script src="/static/js/profile.js"></script>
+        {{else if eq .TemplateName "exercises"}}
+            <script src="/static/js/exercises.js"></script>
+        {{else if eq .TemplateName "home"}}
+            <script src="/static/js/home.js"></script>
+        {{else if eq .TemplateName "train"}}
+            <script src="/static/js/train.js"></script>
+        {{else if eq .TemplateName "history"}}
+            <script src="/static/js/history.js"></script>
+        {{end}}
+    {{end}}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    {{if and (ne .TemplateName "login") (ne .TemplateName "register")}}
+    
+    <nav class="navbar fixed-bottom bg-light">
+        <div class="container-fluid d-flex justify-content-around">
+            <a class="nav-link text-center {{if eq .TemplateName "home"}}active{{end}}" href="/home"><i class="bi bi-house fs-4"></i><div>Home</div></a>
+            <a class="nav-link text-center {{if eq .TemplateName "profile"}}active{{end}}" href="/profile"><i class="bi bi-person fs-4"></i><div>Perfil</div></a>
+            <a class="nav-link text-center {{if eq .TemplateName "train"}}active{{end}}" href="/train"><i class="bi bi-plus-lg fs-4"></i><div>Entrenar</div></a>
+            <a class="nav-link text-center {{if eq .TemplateName "exercises"}}active{{end}}" href="/exercises"><i class="bi bi-activity fs-4"></i><div>Ejercicios</div></a>
+            <a class="nav-link text-center {{if eq .TemplateName "history"}}active{{end}}" href="/history"><i class="bi bi-clock-history fs-4"></i><div>Historial</div></a>
+        </div>
+    </nav>
+    {{end}}
+
+</body>
+</html>
+{{end}}

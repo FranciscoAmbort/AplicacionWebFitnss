@@ -1,0 +1,139 @@
+{{define "profile-content"}}
+<div class="container mt-5">
+    <div id="message-container"></div>
+
+    <div id="no-profile-view" class="text-center" style="display: none;">
+        <h2>Bienvenido</h2>
+        <p>Parece que aún no has creado tu perfil. ¡Créalo para empezar a usar la app!</p>
+        <button id="show-create-profile-modal-btn" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createProfileModal">
+            <i class="bi bi-plus-circle me-2"></i>Crear Perfil
+        </button>
+    </div>
+
+    <div id="profile-view" style="display: none;">
+        <h2 class="mb-4">Mi Perfil</h2>
+        <form id="updateProfileForm">
+            <div class="mb-3">
+                <label for="phone" class="form-label"><strong>Teléfono:</strong></label>
+                <input type="tel" class="form-control" id="phone" name="phone">
+            </div>
+            <div class="mb-3">
+                <label for="birthDate" class="form-label"><strong>Fecha de Nacimiento:</strong></label>
+                <input type="date" class="form-control" id="birthDate" name="birthDate">
+            </div>
+            <div class="mb-3">
+                <label for="weight" class="form-label"><strong>Peso (kg):</strong> <span id="weightValue"></span></label>
+                <input type="range" class="form-range" id="weight" name="weight" min="30" max="200" step="0.5">
+            </div>
+            <div class="mb-3">
+                <label for="height" class="form-label"><strong>Altura (cm):</strong> <span id="heightValue"></span></label>
+                <input type="range" class="form-range" id="height" name="height" min="100" max="250" step="1">
+            </div>
+            <div class="mb-3">
+                <label for="gender" class="form-label"><strong>Género:</strong></label>
+                <select class="form-select" id="gender" name="gender">
+                    <option value="Masculino">Masculino</option>
+                    <option value="Femenino">Femenino</option>
+                    <option value="Otro">Otro</option>
+                    <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="experienceLevel" class="form-label"><strong>Nivel de Experiencia:</strong></label>
+                <select class="form-select" id="experienceLevel" name="experienceLevel">
+                    <option value="Principiante">Principiante</option>
+                    <option value="Intermedio">Intermedio</option>
+                    <option value="Avanzado">Avanzado</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="goal" class="form-label"><strong>Objetivo:</strong></label>
+                <select class="form-select" id="goal" name="goal">
+                    <option value="Perder peso">Perder peso</option>
+                    <option value="Ganar masa muscular">Ganar masa muscular</option>
+                    <option value="Mantenerse en forma">Mantenerse en forma</option>
+                    <option value="Mejorar resistencia">Mejorar resistencia</option>
+                </select>
+            </div>
+            <button type="submit" id="updateProfileBtn" class="btn btn-success" disabled>
+                <i class="bi bi-check-circle me-2"></i>Guardar Cambios
+            </button>
+        </form>
+
+        <hr class="my-4">
+
+        <div class="text-end">
+            <button id="deleteProfileBtn" class="btn btn-danger">
+                <i class="bi bi-trash me-2"></i>Eliminar Perfil
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<div class="modal fade" id="createProfileModal" tabindex="-1" aria-labelledby="createProfileModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createProfileModalLabel">Crear Mi Perfil</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="modal-message-container"></div>
+                <form id="createProfileForm">
+                    <div class="mb-3">
+                        <label for="modal-phone" class="form-label">Teléfono</label>
+                        <input type="tel" class="form-control" id="modal-phone" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="modal-birthDate" class="form-label">Fecha de Nacimiento</label>
+                        <input type="date" class="form-control" id="modal-birthDate" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="modal-weight" class="form-label">Peso (kg): <span id="modal-weightValue">70</span></label>
+                        <input type="range" class="form-range" id="modal-weight" min="30" max="200" step="0.5" value="70">
+                    </div>
+                    <div class="mb-3">
+                        <label for="modal-height" class="form-label">Altura (cm): <span id="modal-heightValue">170</span></label>
+                        <input type="range" class="form-range" id="modal-height" min="100" max="250" step="1" value="170">
+                    </div>
+                    <div class="mb-3">
+                        <label for="modal-gender" class="form-label">Género</label>
+                        <select class="form-select" id="modal-gender" required>
+                            <option value="" disabled selected>Selecciona una opción</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Femenino">Femenino</option>
+                            <option value="Otro">Otro</option>
+                            <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="modal-experienceLevel" class="form-label">Nivel de Experiencia</label>
+                        <select class="form-select" id="modal-experienceLevel" required>
+                            <option value="" disabled selected>Selecciona una opción</option>
+                            <option value="Principiante">Principiante</option>
+                            <option value="Intermedio">Intermedio</option>
+                            <option value="Avanzado">Avanzado</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="modal-goal" class="form-label">Objetivo</label>
+                        <select class="form-select" id="modal-goal" required>
+                            <option value="" disabled selected>Selecciona una opción</option>
+                            <option value="Perder peso">Perder peso</option>
+                            <option value="Ganar masa muscular">Ganar masa muscular</option>
+                            <option value="Mantenerse en forma">Mantenerse en forma</option>
+                            <option value="Mejorar resistencia">Mejorar resistencia</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" id="createProfileBtn" class="btn btn-primary">Crear</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{end}}

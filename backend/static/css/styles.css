@@ -1,0 +1,327 @@
+/* backend/static/css/styles.css (Actualizado con Fuente y Ajustes) */
+
+/* --- 1. Definición de la paleta de colores --- */
+:root {
+    --rich-black: #0d1b2aff;
+    --oxford-blue: #1b263bff;
+    --yinmn-blue: #415a77ff;
+    --silver-lake-blue: #778da9ff;
+    --platinum: #e0e1ddff;
+
+    /* Bootstrap variables override */
+    --bs-body-bg: var(--oxford-blue);
+    --bs-body-color: var(--platinum);
+    --bs-border-color: var(--yinmn-blue);
+    --bs-text-muted: var(--silver-lake-blue);
+}
+
+/* --- 2. Estilos Globales --- */
+body {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    /* /// INICIO: Aplicar Fuente Permanent Marker globalmente /// */
+    /* Si no la querés global, quitá esta línea y usá la clase .permanent-marker-regular donde la necesites */
+    font-family: "Faustina", serif;
+    font-weight: 400; /* Peso normal para esta fuente */
+    font-style: normal;
+    /* /// FIN: Aplicar Fuente Permanent Marker /// */
+}
+
+/* Clase específica por si no aplicas globalmente */
+.permanent-marker-regular {
+  font-family: "Delius Swash Caps", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+main {
+    padding-bottom: 80px; /* Espacio para navbar inferior */
+}
+
+/* Mejora de contraste para texto secundario */
+p, .lead, .small, .form-text {
+    color: var(--silver-lake-blue);
+    opacity: 1;
+}
+.text-muted, .text-muted p, p.text-muted {
+    color: var(--bs-text-muted) !important;
+    opacity: 1;
+}
+#profiles-list-container p { /* Para "Use el botón..." */
+    color: var(--silver-lake-blue);
+    opacity: 1;
+}
+
+/* --- 3. Logo (Login/Register) --- */
+.logo-container { /* Sin cambios */
+    max-width: 200px;
+    margin: 0 auto 1.5rem auto;
+}
+.logo-container img { /* Sin cambios */
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* --- 4. Sobrescritura de Bootstrap --- */
+
+/* Tarjetas, Listas, Modales, Acordeones */
+.card,
+.list-group-item,
+.modal-content,
+.accordion-item {
+    background-color: var(--rich-black);
+    color: var(--platinum);
+    border-color: var(--yinmn-blue);
+}
+.bg-light {
+    background-color: var(--rich-black) !important;
+}
+.border {
+    border-color: var(--yinmn-blue) !important;
+}
+.accordion-button {
+    background-color: var(--yinmn-blue);
+    color: var(--platinum);
+}
+.accordion-button:not(.collapsed) {
+    background-color: var(--rich-black);
+    color: var(--platinum);
+}
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(119, 141, 169, 0.5);
+}
+
+/* --- Botones --- */
+.btn-primary { /* Botón principal azul medio */
+    background-color: var(--yinmn-blue);
+    border-color: var(--yinmn-blue);
+    color: var(--platinum);
+}
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--silver-lake-blue);
+    border-color: var(--silver-lake-blue);
+    color: var(--rich-black);
+}
+.btn-success { /* Verde para acciones positivas */
+    background-color: #2a9d8fff;
+    border-color: #2a9d8fff;
+    color: white;
+}
+.btn-success:hover {
+     background-color: #278c80;
+     border-color: #278c80;
+}
+
+/* AJUSTE 1: Colores botones "Ver Cuenta" */
+.btn-info { /* "Ver Mis Datos" */
+    background-color: var(--yinmn-blue);
+    border-color: var(--yinmn-blue);
+    color: var(--platinum);
+}
+.btn-info:hover {
+    background-color: var(--silver-lake-blue);
+    border-color: var(--silver-lake-blue);
+    color: var(--rich-black);
+}
+.btn-warning { /* "Cambiar Datos" */
+    background-color: var(--silver-lake-blue);
+    border-color: var(--silver-lake-blue);
+    color: var(--rich-black);
+}
+.btn-warning:hover {
+    background-color: var(--platinum);
+    border-color: var(--platinum);
+    color: var(--rich-black);
+}
+.btn-dark { /* "Cambiar Contraseña" */
+    background-color: var(--rich-black);
+    border-color: var(--yinmn-blue);
+    color: var(--silver-lake-blue);
+}
+.btn-dark:hover {
+     background-color: var(--yinmn-blue);
+     border-color: var(--yinmn-blue);
+     color: var(--platinum);
+}
+
+/* Botones Outline */
+.btn-outline-primary {
+    color: var(--silver-lake-blue); /* Celeste claro */
+    border-color: var(--silver-lake-blue); /* Celeste claro */
+}
+.btn-outline-primary:hover {
+    background-color: var(--silver-lake-blue); /* Fondo celeste claro */
+    color: var(--rich-black); /* Letras oscuras para contraste */
+    border-color: var(--silver-lake-blue); /* Mantenemos borde celeste */
+}
+.btn-outline-secondary {
+    color: var(--silver-lake-blue);
+    border-color: var(--silver-lake-blue);
+}
+.btn-outline-secondary:hover {
+    background-color: var(--silver-lake-blue);
+    color: var(--rich-black);
+}
+.btn-outline-danger {
+    color: #e76f51ff;
+    border-color: #e76f51ff;
+}
+.btn-outline-danger:hover {
+    background-color: #e76f51ff;
+    color: var(--platinum);
+}
+/* Agregamos btn-outline-info para "Tomar rutina como base" */
+.btn-outline-info {
+    color: var(--silver-lake-blue);
+    border-color: var(--silver-lake-blue);
+}
+.btn-outline-info:hover {
+    background-color: var(--silver-lake-blue);
+    color: var(--rich-black);
+}
+
+/* Botón deshabilitado */
+.btn.disabled, .btn:disabled {
+    color: var(--yinmn-blue) !important;
+    background-color: var(--silver-lake-blue) !important;
+    border-color: var(--yinmn-blue) !important;
+    opacity: 0.5;
+}
+
+/* AJUSTE 3: Opacidad botones outline específicos */
+#user-routines-list .btn-outline-secondary,
+#user-routines-list .btn-outline-primary,
+#user-routines-list .btn-outline-danger,
+#user-routines-list .btn-outline-info, /* Añadido para el nuevo botón */
+#workouts-list-container .btn-outline-primary { /* History 'Ver Ejercicios' */
+  opacity: 0.7;
+  transition: opacity 0.2s ease-in-out;
+}
+#user-routines-list .btn-outline-secondary:hover,
+#user-routines-list .btn-outline-primary:hover,
+#user-routines-list .btn-outline-danger:hover,
+#user-routines-list .btn-outline-info:hover,
+#workouts-list-container .btn-outline-primary:hover {
+  opacity: 1;
+}
+
+/* --- Formularios --- */
+.form-control, .form-select {
+    background-color: var(--yinmn-blue);
+    color: var(--platinum);
+    border-color: var(--silver-lake-blue);
+}
+.form-control::placeholder {
+    color: var(--silver-lake-blue);
+    opacity: 0.7;
+}
+input[type="date"].form-control::placeholder,
+input[type="date"].form-control {
+    color: var(--platinum);
+    opacity: 1;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(90%) sepia(8%) saturate(99%) hue-rotate(34deg) brightness(91%) contrast(87%);
+}
+.form-control:focus, .form-select:focus {
+    background-color: var(--yinmn-blue);
+    color: var(--platinum);
+    border-color: var(--platinum);
+    box-shadow: 0 0 0 0.25rem rgba(119, 141, 169, 0.5);
+}
+
+/* --- Barra de Navegación (Inferior) --- */
+.navbar { /* Sin cambios */
+    background-color: var(--rich-black) !important;
+    border-top: 1px solid var(--yinmn-blue);
+}
+.navbar .nav-link { /* Sin cambios */
+    color: var(--silver-lake-blue);
+}
+.navbar .nav-link.active { /* Sin cambios */
+    color: var(--platinum);
+    font-weight: bold;
+}
+
+/* --- Links y Spinners --- */
+a { /* Sin cambios */
+    color: var(--silver-lake-blue);
+}
+a:hover { /* Sin cambios */
+    color: var(--platinum);
+}
+.spinner-border { /* Sin cambios */
+    color: var(--platinum);
+}
+
+/* AJUSTE 2: Estilo cartel "Sin Perfil" (Selector Generalizado Corregido) */
+/* Apunta a un div.alert-warning DENTRO de <main> */
+main .alert-warning {
+  background-color: var(--silver-lake-blue); /* Fondo celeste */
+  /* Quitamos el color general aquí para aplicarlo específicamente abajo */
+  border-color: var(--yinmn-blue); /* Borde azul medio */
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 90%;
+}
+
+/* --- NUEVO: Forzar color oscuro en los párrafos dentro del alert --- */
+main .alert-warning p {
+  color: var(--oxford-blue) !important; /* Usamos oxford-blue y forzamos */
+}
+
+/* Estilos para el enlace y el icono dentro de ESTE alert específico */
+main .alert-warning a,
+main .alert-warning .alert-link {
+  color: var(--oxford-blue); /* Mantenemos el enlace en oxford-blue */
+  font-weight: bold;
+  text-decoration: underline;
+}
+main .alert-warning a:hover,
+main .alert-warning .alert-link:hover {
+  color: var(--rich-black); /* Más oscuro al pasar */
+}
+main .alert-warning i {
+   color: var(--oxford-blue) !important; /* Icono también en oxford-blue forzado */
+}
+/* --- FIN AJUSTE 2 --- */
+
+/* AJUSTE 4: Contraste Tablas (Logs y Perfiles Admin) */
+.table {
+    color: var(--platinum);
+    border-color: var(--yinmn-blue);
+}
+.table th, .table td {
+    color: var(--platinum); /* Asegura texto claro en celdas */
+    border-color: var(--yinmn-blue);
+    vertical-align: middle;
+}
+.table thead th {
+     background-color: var(--yinmn-blue);
+     color: var(--platinum);
+}
+.table .table-dark th, .table thead.table-dark { /* Sobrescribe .table-dark */
+     background-color: var(--yinmn-blue);
+     color: var(--platinum);
+     border-color: var(--silver-lake-blue);
+}
+.table-hover > tbody > tr:hover > * {
+    background-color: var(--yinmn-blue);
+    color: var(--platinum);
+}
+
+/* AJUSTE 5: Contraste número métrica y color .bg-primary */
+#total-profiles-metric {
+  color: var(--platinum);
+  opacity: 1;
+  font-weight: bold; /* Hacerlo más grueso */
+}
+.bg-primary { /* Sobrescribe el azul de Bootstrap */
+    background-color: var(--yinmn-blue) !important;
+    color: var(--platinum); /* Asegura texto claro */
+}
+/* Asegurar que el título de la card .bg-primary también sea claro */
+.card.bg-primary .card-title {
+     color: var(--platinum);
+}
